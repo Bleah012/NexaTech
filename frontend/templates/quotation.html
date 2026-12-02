@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Quotation {{ quotation.reference }} | NexaTech Systems{% endblock %}
+{% block page_class %}quotation-page{% endblock %}
+{% block scripts %}<script src="{{ url_for('presentation.static', filename='js/quotation.js') }}" defer></script>{% endblock %}
+{% block main %}
+<main id="main-content" class="site-frame quote-shell" tabindex="-1">
+  <div class="quote-toolbar">
+    <a class="text-button" href="{{ url_for('presentation.builder') }}"><span aria-hidden="true">←</span> Back to PC builder</a>
+    <button type="button" class="button button-outline" data-print-quote>Print quotation</button>
+  </div>
+
+  <article class="quotation-sheet" aria-labelledby="quote-heading">
+    <header class="quotation-header">
+      <div>
+        <p class="quotation-brand">NexaTech Systems</p>
+        <h1 id="quote-heading">Computer build quotation</h1>
+      </div>
+      <dl class="quotation-reference">
+        <div><dt>Reference</dt><dd>{{ quotation.reference }}</dd></div>
+        <div><dt>Issue date</dt><dd><time datetime="{{ quotation.created_at }}">{{ quotation.created_at[:10] }} UTC</time></dd></div>
+      </dl>
+    </header>
+
+    <table class="quotation-table" aria-label="Quoted components and prices">
+      <thead>
+        <tr><th scope="col">Component</th><th scope="col">Price (KES)</th></tr>
+      </thead>
+      <tbody>
+        {% for item in quotation.pricing.items %}
+        <tr>
+          <th scope="row">{{ item.name }}</th>
+          <td>{{ money(item.unit_price_minor) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <dl class="quotation-totals">
+      <div><dt>Component subtotal</dt><dd>{{ money(quotation.pricing.subtotal_minor) }}</dd></div>
+      <div><dt>Assembly charge</dt><dd>{{ money(quotation.pricing.assembly_charge_minor) }}</dd></div>
+      <div class="quotation-total"><dt>Total</dt><dd>{{ money(quotation.pricing.total_minor) }}</dd></div>
+    </dl>
+  </article>
+</main>
+{% endblock %}

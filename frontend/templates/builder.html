@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Build your PC | NexaTech Systems{% endblock %}
+{% block page_class %}builder-page{% endblock %}
+{% block scripts %}<script src="{{ url_for('presentation.static', filename='js/builder.js') }}" defer></script>{% endblock %}
+{% block main %}
+<main id="main-content" class="site-frame builder-shell" tabindex="-1" data-builder
+  data-catalog-url="{{ url_for('hardware_api.components') }}"
+  data-validation-url="{{ url_for('hardware_api.validate', include_stock=1) }}"
+  data-price-url="{{ url_for('quotations.price') }}"
+  data-quotation-url="{{ url_for('quotations.create_quotation') }}"
+  data-quote-permitted="{{ 'true' if not firebase_mode or (firebase_identity and firebase_identity.role == 'customer') else 'false' }}">
+  <div class="builder-heading">
+    <div>
+      <h1>Build your PC</h1>
+      <p>Choose one part from each category to check compatibility and price your configuration.</p>
+    </div>
+    <div class="builder-heading-actions">
+      <output class="selection-count" aria-label="Components selected" data-selection-count>0 of {{ categories|length }} selected</output>
+      <a class="mobile-summary-link text-button" href="#summary-title">View build summary <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+
+  <noscript><p class="status-message" data-tone="error">Enable JavaScript to load the hardware catalog and build a PC.</p></noscript>
+  <section class="catalog-notice" aria-label="Catalog status" data-catalog-notice hidden>
+    <p role="status" data-catalog-message></p>
+    <button type="button" class="button button-outline" data-catalog-retry hidden>Retry</button>
+  </section>
+  <form class="builder-layout" data-builder-form>
+    <div class="component-grid" role="group" aria-label="Hardware selections">
+      {% for key, label, description in categories %}
+      <section class="component-card" id="part-{{ key }}" data-part="{{ key }}" data-label="{{ label }}" aria-labelledby="name-{{ key }}">
+        <div class="part-head">
+          <div>
+            <h2 id="name-{{ key }}">{{ label }}</h2>
+            <p class="availability-count" id="availability-{{ key }}" data-availability>Catalog loading</p>
+          </div>
+          <div class="hardware-art art-{{ key }}" aria-hidden="true"></div>
+        </div>
+        <label for="select-{{ key }}" class="select-label">Select {{ label|lower }}</label>
+        <select id="select-{{ key }}" name="{{ key }}" aria-describedby="availability-{{ key }} issue-{{ key }}" disabled>
+          <option value="">Loading options…</option>
+        </select>
+        <div id="issue-{{ key }}" class="inline-issue" data-part-issue hidden></div>
+        <div class="part-details" data-details hidden>
+          <div class="part-detail-head">
+            <p class="detail-mode" data-detail-mode>Catalog preview</p>
+            <p class="stock-chip" data-stock></p>
+          </div>
+          <p class="part-name" data-part-name></p>
+          <div class="part-meta">
+            <p class="part-specs" data-part-specs></p>
+            <p class="part-price" data-part-price></p>
+          </div>
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+
+    <aside class="build-summary" aria-labelledby="summary-title">
+      <div class="summary-heading">
+        <h2 id="summary-title" tabindex="-1">Build summary</h2>
+        <button type="button" class="text-button" data-reset disabled>Clear all</button>
+      </div>
+      <div class="status-message" role="status" data-build-status data-tone="neutral">Select six components to check your build.</div>
+      <ul class="summary-issues" aria-label="Build issues" data-summary-issues hidden></ul>
+      <dl class="summary-parts">
+        {% for key, label, description in categories %}
+        <div><dt>{{ label }}</dt><dd data-summary-part="{{ key }}">Not selected</dd></div>
+        {% endfor %}
+      </dl>
+
+      <dl class="summary-prices">
+        <div><dt>Estimated power draw</dt><dd data-power>—</dd></div>
+        <div><dt>Component subtotal</dt><dd data-subtotal>—</dd></div>
+        <div><dt>Assembly</dt><dd data-assembly>—</dd></div>
+        <div class="summary-total"><dt>Estimated total</dt><dd data-total>—</dd></div>
+      </dl>
+      <button type="submit" class="button button-primary quote-button" data-save-quote disabled>Save quotation <span aria-hidden="true">↗</span></button>
+      <p class="quote-help">{% if firebase_mode %}{% if firebase_identity and firebase_identity.role == 'customer' %}Quotations are tied to your signed-in account.{% elif firebase_identity %}Customers can save quotations from this builder.{% else %}<a class="underline" data-builder-sign-in href="{{ url_for('authentication.sign_in_page') }}">Sign in</a> as a customer to save quotations to your account.{% endif %}{% else %}Saved quotations are private to this browser session.{% endif %}</p>
+      <div class="quote-feedback" role="status" data-quote-feedback hidden></div>
+      <a class="button button-outline quote-button" data-open-quote hidden>View printable quotation <span aria-hidden="true">↗</span></a>
+    </aside>
+  </form>
+</main>
+{% endblock %}

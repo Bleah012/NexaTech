@@ -53,8 +53,5 @@ firebase-emulator-data/
 service-account*.json
 *-firebase-adminsdk-*.json
 
-# Local academic evidence screenshots
-/evidence/*.png
-/evidence/*.jpg
-/evidence/*.jpeg
-/evidence/*.webp
+# Local development and academic evidence
+/evidence/

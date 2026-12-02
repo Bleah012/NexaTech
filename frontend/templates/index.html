@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Custom PC builds | NexaTech Systems{% endblock %}
+{% block page_class %}home-page{% endblock %}
+{% block main %}
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="site-frame hero-inner">
+      <div class="hero-copy">
+        <p class="hero-label">Custom desktop PCs</p>
+        <h1 id="home-title">Build the PC<br><span>you want.</span></h1>
+        <p class="hero-description">Choose your hardware, check compatibility as you go, and get an itemized quote in Kenyan shillings.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="{{ url_for('presentation.builder') }}">Start building <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="#hardware">Explore hardware <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="{{ url_for('presentation.static', filename='img/nexatech-pc.webp') }}" alt="Illustration of a graphite desktop computer with a glass side panel and lime accent lighting" fetchpriority="high" width="1672" height="941">
+      </div>
+    </div>
+  </section>
+
+  <section id="hardware" class="hardware-section" aria-labelledby="hardware-title">
+    <div class="site-frame">
+      <div class="hardware-heading">
+        <h2 id="hardware-title">Hardware for your build</h2>
+        <p>Explore the six categories in the simulated catalog.</p>
+      </div>
+      <div class="home-hardware-grid">
+        {% for key, label, description in categories %}
+        <a class="home-hardware-card" href="{{ url_for('presentation.builder', _anchor='part-' ~ key) }}">
+          <div class="hardware-art art-{{ key }}" aria-hidden="true"></div>
+          <div class="home-hardware-copy">
+            <h3>{{ label }}</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>{{ description }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

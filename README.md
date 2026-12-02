@@ -36,7 +36,6 @@ The project follows Scaled Agile Lean Software Development and uses human–AI p
 | `backend/nexatech/data/` | SQLite configuration, models, simulated catalog and seed commands |
 | `backend/nexatech/__init__.py` | Flask application factory |
 | `wsgi.py` | Flask entry point |
-| `evidence/` | Development records and academic screenshots |
 
 ## Run the SQLite rollback on Windows
 
@@ -64,8 +63,6 @@ From the NexaTech project root, run each command separately in PowerShell.
 
 The seed command creates `instance/nexatech.sqlite3` and populates the six hardware categories with simulated components. Rerun it to insert missing catalog and stock rows while preserving existing prices and stock counts. Amounts ending in `_minor` use integer KES minor units (100 minor units per KES).
 
-See the [Step 4 database evidence](evidence/step-04-database.md) for verified seed counts and compatibility scenarios.
-
 ## Program A API
 
 | Method and path | Result |
@@ -80,8 +77,6 @@ Run the tests from the project root.
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
-
-See the [Step 5 evidence](evidence/step-05-program-a.md) for API examples and observed test results.
 
 ## Program B API
 
@@ -101,18 +96,23 @@ $env:NEXATECH_ASSEMBLY_CHARGE_MINOR = '250000'
 
 In Firebase mode, quotations belong to the signed-in Customer. Sales Staff can read customer quotations by reference. SQLite rollback quotations use the browser cookie from the legacy workflow.
 
-See the [Step 6 evidence](evidence/step-06-program-b.md) for sample commands and test results.
-
 ## Using the PC builder
 
 Select one part from each of the six categories. The builder reports compatibility and availability as choices change. A compatible, in-stock build shows its component subtotal, assembly charge, and total in KES. If the price changes during saving, review the updated total before saving again. Choose **Save quotation** and then **View printable quotation** in the same browser session. The quote page has a **Print quotation** button.
 
-The font and hardware images are served locally. See the [Step 7 frontend evidence](evidence/step-07-frontend.md) for their sources and licensing, the demonstration build, and browser verification results.
+Inter is served locally under the [SIL Open Font License 1.1](frontend/static/fonts/OFL-Inter.txt). The two hardware illustrations were generated for NexaTech with OpenAI ImageGen.
 
 ## Firebase migration
 
-See [Firebase migration](evidence/firebase-migration.md) for the folder layout, emulator commands, catalog import, role setup, and current verification status.
+Configure Google Application Default Credentials for an existing Firebase project, enable the Email/Password sign-in provider, and set the project ID and Web app API key for this PowerShell session.
+
+```powershell
+$env:NEXATECH_FIREBASE_PROJECT_ID = 'your-firebase-project-id'
+$env:NEXATECH_FIREBASE_WEB_API_KEY = Read-Host 'Firebase Web API key'
+.\.venv\Scripts\python.exe -m flask --app wsgi firebase catalog-seed
+.\.venv\Scripts\python.exe -m flask --app wsgi run
+```
+
+The project team keeps academic development evidence locally in `evidence/`.
 
 - [Approved project instructions](AGENTS.md)
-- [Development evidence](evidence/)
-- [Step 8 integration results](evidence/step-08-integration.md)
