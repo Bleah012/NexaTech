@@ -1,0 +1,11 @@
+{
+  "name": "nexatech-systems",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./frontend/styles/input.css -o ./frontend/static/css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

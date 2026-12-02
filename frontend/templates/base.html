@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NexaTech Systems{% endblock %}</title>
+  <link rel="preload" href="{{ url_for('presentation.static', filename='fonts/inter-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="{{ url_for('presentation.static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('presentation.static', filename='css/site.css') }}">
+  {% block scripts %}{% endblock %}
+  {% if firebase_mode %}<script src="{{ url_for('presentation.static', filename='js/authentication.js') }}" defer></script>{% endif %}
+</head>
+<body class="site-body {% block page_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-frame site-header-inner">
+      <a href="{{ url_for('presentation.home') }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NexaTech <span class="brand-sub">Systems</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ url_for('presentation.home') }}"{% if request.endpoint == 'presentation.home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('presentation.builder') }}"{% if request.endpoint == 'presentation.builder' %} aria-current="page"{% endif %}>PC builder</a>
+        {% if firebase_mode %}
+          {% if firebase_identity %}
+            <button type="button" data-sign-out="{{ url_for('authentication.sign_out') }}">Sign out</button>
+          {% else %}
+            <a href="{{ url_for('authentication.sign_in_page') }}">Sign in</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% block main %}{% endblock %}
+  <footer class="site-footer">
+    <div class="site-frame flex flex-wrap items-center justify-between gap-x-7 gap-y-2">
+      <span class="font-semibold">NexaTech Systems</span>
+      <span>Computer Manufacture Sales System</span>
+    </div>
+  </footer>
+</body>
+</html>
