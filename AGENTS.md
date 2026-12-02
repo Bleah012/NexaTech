@@ -32,6 +32,8 @@ Use simulated hardware catalog data.
 - Follow Scaled Agile Lean Software Development and apply human–AI pair programming.
 - Keep the source code clean, modular and documented. Maintain the three-tier architecture throughout development.
 - Record AI prompts, code changes and actual test results. Never fabricate implementation or testing results.
+- Keep development evidence in the local `evidence/` directory and exclude it from GitHub.
+- Start each module or change on a feature, fix, or maintenance branch from `main`. Open a pull request into `main`, wait for CI to pass and review the changes, then merge and delete the topic branch.
 - Tell the project lead when to capture screenshots for academic evidence. Keep explanations concise.
 - Complete one stage at a time. Obtain the project lead’s explicit approval before proceeding to each subsequent stage.
 

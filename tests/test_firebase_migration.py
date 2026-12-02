@@ -4,10 +4,13 @@ from os import environ
 from uuid import uuid4
 
 import pytest
+from sqlalchemy.engine import URL
 
 from backend.nexatech import create_app
 from backend.nexatech.data import firebase_identity, firebase_store
 from backend.nexatech.data.catalog import DEMO_CATALOG
+from backend.nexatech.data.database import db
+from backend.nexatech.data.seed import seed_catalog
 
 
 pytestmark = pytest.mark.skipif(
@@ -73,12 +76,23 @@ def test_firestore_catalog_role_checks_and_account_quote(compatible_skus):
     assert accounts["buyer"].get(route).status_code == 404
 
 
-def test_backup_import_excludes_legacy_configs_and_quotes():
-    from pathlib import Path
+def test_backup_import_excludes_legacy_configs_and_quotes(tmp_path, compatible_skus):
+    backup = tmp_path / "legacy.sqlite3"
+    legacy = create_app({
+        "TESTING": True,
+        "FIREBASE_PROJECT_ID": None,
+        "SQLALCHEMY_DATABASE_URI": URL.create("sqlite", database=str(backup)),
+    })
+    with legacy.app_context():
+        assert seed_catalog() == (30, 30)
+    with legacy.test_client() as client:
+        parts = client.get("/api/components").get_json()["components"]
+        ids = {part["sku"]: part["id"] for part in parts}
+        selections = {category: ids[sku] for category, sku in compatible_skus.items()}
+        assert client.post("/api/quotations", json={"selections": selections}).status_code == 201
+    with legacy.app_context():
+        db.engine.dispose()
 
-    backup = Path("instance/nexatech-pre-firebase.sqlite3")
-    if not backup.exists():
-        pytest.skip("This checkout does not have the local pre-Firebase database backup.")
     app = create_app({"TESTING": True, "FIREBASE_PROJECT_ID": "demo-nexa-import-" + uuid4().hex[:8]})
     runner = app.test_cli_runner()
     arguments = ["firebase", "catalog-import", str(backup)]
