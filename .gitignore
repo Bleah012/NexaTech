@@ -1,0 +1,60 @@
+# Python bytecode, environments, and local test output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+
+# Flask local configuration and runtime files
+.env
+.env.*
+!.env.example
+.flaskenv
+instance/
+*.log
+
+# SQLite database and journal files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Node.js dependencies and npm debug logs
+node_modules/
+.npm/
+npm-debug.log*
+
+# VS Code workspace settings and Windows Explorer metadata
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# Generated Tailwind stylesheet
+/frontend/static/css/site.css
+
+# Firebase local tooling and credentials
+.firebase/
+*-debug.log
+firebase-emulator-data/
+service-account*.json
+*-firebase-adminsdk-*.json
+
+# Local academic evidence screenshots
+/evidence/*.png
+/evidence/*.jpg
+/evidence/*.jpeg
+/evidence/*.webp
